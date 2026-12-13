@@ -1,0 +1,159 @@
+/* Hallmark v2.0.0 · theme: formwork (cast pour) · genre editorial · scope: page
+   Critique: concrete paper, near-black ink, square cast edges; the orange is the only colour on the page.
+   The tokens come from the app's cast pour in globals.css (data-theme="light"); this file only holds the controls.
+*/
+.formwork {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+}
+
+.formwork .fw-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");
+}
+
+.formwork .fw-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  line-height: 1.02;
+  color: var(--fg-strong);
+}
+
+.formwork .fw-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.formwork .fw-num {
+  font-family: var(--font-narrow), ui-sans-serif, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.formwork .fw-rule-bar {
+  border-top: 3px solid var(--fg-strong);
+}
+
+.formwork .fw-hair {
+  border-top: 1px solid var(--line);
+}
+
+.formwork .fw-plate {
+  background-color: var(--surface);
+  border: 2px solid var(--fg-strong);
+  box-shadow: 6px 6px 0 var(--fg-strong);
+}
+
+.formwork .fw-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--bg);
+  border: 2px solid var(--fg-strong);
+  border-radius: 0;
+  box-shadow: inset 0 2px 3px color-mix(in oklab, var(--fg-strong) 30%, transparent);
+  color: var(--fg-strong);
+  font-size: 0.9375rem;
+}
+
+.formwork .fw-input::placeholder {
+  color: var(--muted-2);
+}
+
+.formwork .fw-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.formwork .fw-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--accent);
+  color: var(--accent-fg);
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 3px 0 var(--accent-hover);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  transition:
+    translate 120ms ease-out,
+    box-shadow 120ms ease-out;
+}
+
+.formwork .fw-btn-primary:active {
+  translate: 0 3px;
+  box-shadow: 0 0 0 var(--accent-hover);
+}
+
+.formwork .fw-btn-primary:disabled {
+  background-color: var(--surface-2);
+  color: var(--muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.formwork .fw-btn-primary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.formwork .fw-tab {
+  padding: 0.5rem 0.75rem;
+  background-color: transparent;
+  color: var(--muted);
+  border-bottom: 3px solid transparent;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  border-radius: 0;
+}
+
+.formwork .fw-tab[aria-selected="true"] {
+  color: var(--fg-strong);
+  border-bottom-color: var(--accent);
+}
+
+.formwork .fw-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.formwork .fw-link {
+  color: var(--fg-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.formwork .fw-link:hover {
+  color: var(--accent-hover);
+}
+
+.formwork a:focus-visible,
+.formwork button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.formwork .fw-alert {
+  border: 2px solid var(--fg-strong);
+  border-left: 6px solid var(--bad);
+  background-color: var(--surface);
+  color: var(--fg-strong);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+}

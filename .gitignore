@@ -1,0 +1,26 @@
+node_modules
+.next
+out
+build
+.env
+.env.local
+*.db
+*.db-journal
+prisma/dev.db
+prisma/migrations/**/migration_lock.toml.bak
+data/uploads
+data/e2e-uploads
+prisma/e2e.db*
+coverage
+playwright-report
+test-results
+next-env.d.ts
+.DS_Store
+
+# local agent tooling and uploads
+.agents/
+.freebuff/
+.hallmark/
+.cloud-attachments/
+data/
+*.tsbuildinfo
