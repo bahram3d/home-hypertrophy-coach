@@ -44,21 +44,37 @@ Hypertrophy12!
 
 The seeded profile is complete (47 y, 178 cm, 78 kg, ~3,000 steps, 12 lb dumbbells, bands, two unidentified grey/blue items) with a **pending** upper-body clearance and **no fabricated workout history** — sessions exist only once you log them.
 
-### PostgreSQL instead of SQLite
+### Neon (PostgreSQL) instead of SQLite
 
-SQLite keeps the app runnable with zero setup. To run Postgres locally:
+SQLite keeps local development runnable with zero setup. The hosted database is a Neon Postgres project, linked with the Neon CLI (`.neon`, `neon.ts`).
 
-1. Set `provider = "postgresql"` in [prisma/schema.prisma](prisma/schema.prisma).
-2. Point `DATABASE_URL` at your database, e.g. `postgresql://user:pass@localhost:5432/home_hypertrophy?schema=public`.
-3. `npx prisma migrate deploy` (or `npx prisma db push` for a scratch database), then `npm run db:seed`.
+Two schema files describe the same models:
 
-Nothing else changes — all queries go through Prisma.
+| File | Provider | Used by |
+| --- | --- | --- |
+| [prisma/schema.prisma](prisma/schema.prisma) | SQLite | local `npm run dev` and the Playwright suite |
+| [prisma/schema.postgres.prisma](prisma/schema.postgres.prisma) | PostgreSQL | Neon, and the production build |
+
+The Postgres file is generated from the SQLite one by `node scripts/gen-postgres-schema.js`, so the models cannot drift. Only the datasource differs. It reads `NEON_DATABASE_URL` (pooled, for the app) and `NEON_DATABASE_URL_UNPOOLED` (direct, for schema changes).
+
+Commands against Neon:
+
+```bash
+npm run db:neon:generate   # build the Prisma client for Postgres
+npm run db:neon:push       # create or update the tables in Neon
+npm run db:neon:seed       # exercises, foods, resources, demo account
+npm run build:neon         # production build against Neon
+```
+
+`npm run db:neon:push` and `db:neon:seed` need the Postgres client, so run `db:neon:generate` first. Run `npx prisma generate` when you switch back to local SQLite development.
 
 ### Environment variables
 
 | Variable | Purpose |
 | --- | --- |
 | `DATABASE_URL` | Prisma connection string. Default `file:./dev.db` |
+| `NEON_DATABASE_URL` | Pooled Neon connection string (app traffic) |
+| `NEON_DATABASE_URL_UNPOOLED` | Direct Neon connection string (schema changes, seeding) |
 | `AUTH_SECRET` | Server-side secret for session/cookie support |
 | `UPLOAD_DIR` | Private directory for physique and equipment photos (default `./data/uploads`) |
 
@@ -74,7 +90,8 @@ Uploads live outside `public/` and are streamed through authenticated route hand
 | `npm run lint` / `typecheck` | ESLint and `tsc --noEmit` |
 | `npm test` / `test:watch` | Vitest unit + component suite |
 | `npm run test:e2e` | Playwright suite (boots its own seeded server on port 3210) |
-| `npm run db:push` / `db:migrate` / `db:seed` / `db:studio` / `db:reset` | Prisma workflows |
+| `npm run db:push` / `db:migrate` / `db:seed` / `db:studio` / `db:reset` | Prisma workflows (local SQLite) |
+| `npm run db:neon:generate` / `db:neon:push` / `db:neon:seed` / `build:neon` | Prisma workflows against the Neon project |
 
 First-time Playwright run needs a browser: `npx playwright install chromium`.
 

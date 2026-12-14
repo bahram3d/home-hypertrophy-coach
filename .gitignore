@@ -24,3 +24,8 @@ next-env.d.ts
 .cloud-attachments/
 data/
 *.tsbuildinfo
+.vercel
+.neon
+
+.vercel
+.env*

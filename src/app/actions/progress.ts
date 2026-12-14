@@ -5,7 +5,7 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { requireActionUser } from "@/lib/auth";
 import { dayKeyToDate, parseDayKey } from "@/lib/dates";
-import { savePhoto, MAX_UPLOAD_BYTES } from "@/lib/uploads";
+import { savePhoto, deletePhoto, MAX_UPLOAD_BYTES } from "@/lib/uploads";
 
 export type ProgressActionState = { ok: boolean; error?: string; message?: string };
 
@@ -124,9 +124,7 @@ export async function deletePhotoAction(id: string): Promise<ProgressActionState
   const photo = await db.progressPhoto.findUnique({ where: { id } });
   if (!photo || photo.userId !== user.id) return { ok: false, error: "Photo not found." };
   await db.progressPhoto.delete({ where: { id } });
-  const { unlink } = await import("node:fs/promises");
-  const { photoPath } = await import("@/lib/uploads");
-  await unlink(photoPath(photo.fileName)).catch(() => undefined);
+  await deletePhoto(photo.fileName);
   revalidatePath("/progress");
   revalidatePath("/");
   return { ok: true, message: "Photo deleted." };

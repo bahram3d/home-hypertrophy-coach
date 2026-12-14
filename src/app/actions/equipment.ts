@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { requireActionUser } from "@/lib/auth";
-import { savePhoto, MAX_UPLOAD_BYTES } from "@/lib/uploads";
+import { savePhoto, deletePhoto, MAX_UPLOAD_BYTES } from "@/lib/uploads";
 import { toJson } from "@/lib/json";
 import { EQUIPMENT_CATEGORIES } from "@/lib/constants";
 
@@ -88,9 +88,7 @@ export async function deleteEquipmentAction(id: string): Promise<EquipmentAction
   if (!existing || existing.userId !== user.id) return { ok: false, error: "Equipment not found." };
   await db.equipment.delete({ where: { id } });
   if (existing.photoFileName) {
-    const { unlink } = await import("node:fs/promises");
-    const { photoPath } = await import("@/lib/uploads");
-    await unlink(photoPath(existing.photoFileName)).catch(() => undefined);
+    await deletePhoto(existing.photoFileName);
   }
   revalidatePath("/equipment");
   return { ok: true, message: "Equipment removed." };
