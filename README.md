@@ -70,6 +70,12 @@ npm run build:neon         # production build against Neon
 
 `npm run db:neon:push` and `db:neon:seed` need the Postgres client, so run `db:neon:generate` first. Run `npx prisma generate` when you switch back to local SQLite development.
 
+### Deployment
+
+The site runs on Vercel at https://home-hypertrophy-coach.vercel.app. Data lives in Neon Postgres and photos in a private Vercel Blob store.
+
+Every push to `main` builds and deploys through the Vercel GitHub integration. The build command is `npm run build:neon`, because the hosted app uses the Postgres schema.
+
 ### Environment variables
 
 | Variable | Purpose |
