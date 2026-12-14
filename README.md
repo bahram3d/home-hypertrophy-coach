@@ -4,6 +4,8 @@ A private, full-stack bodybuilding and training platform for one lifter: a 12-we
 
 Not a landing page and not a mockup — every screen reads and writes real database rows.
 
+Live site: https://home-hypertrophy-coach.vercel.app
+
 ---
 
 ## Stack
