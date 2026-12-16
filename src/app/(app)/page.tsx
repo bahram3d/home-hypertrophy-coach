@@ -41,6 +41,8 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { CompletionBars, Sparkline } from "@/components/charts";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { StartWorkoutButton, StepsForm } from "@/components/app/quick-actions";
+import { AiBriefCard } from "./ai-brief";
+import { aiConfigured } from "@/lib/ai";
 import { getCalisthenicsOverview } from "@/lib/calisthenics-service";
 import { buildCoachRecommendations } from "@/lib/coach";
 import { normalizeMuscle } from "@/lib/anatomy";
@@ -601,7 +603,7 @@ export default async function DashboardPage() {
             <CardHeader className="flex-row items-start justify-between gap-3">
               <SectionHeading
                 title="Coach notes"
-                description="Rule based, from your recorded data. No AI service is connected."
+                description="Rule based, from your recorded data. The AI brief below is a separate, optional layer."
               />
               <Badge tone="outline">Rules</Badge>
             </CardHeader>
@@ -631,6 +633,8 @@ export default async function DashboardPage() {
               </ul>
             </CardContent>
           </Card>
+
+          <AiBriefCard configured={aiConfigured()} />
 
           {/* Recent sessions */}
           <Card>

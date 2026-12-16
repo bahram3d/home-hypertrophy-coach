@@ -1,6 +1,6 @@
 # Home Hypertrophy Coach
 
-A private, full-stack bodybuilding and training platform for one lifter: a 12-week programme built around limited home equipment, explicit medical clearance, honest training data, and progressive overload that never outruns recovery.
+An open-source, full-stack bodybuilding and training platform for home training: a 12-week programme built around limited home equipment, explicit medical clearance, honest training data, and progressive overload that never outruns recovery.
 
 Not a landing page and not a mockup — every screen reads and writes real database rows.
 
@@ -21,7 +21,7 @@ Live site: https://home-hypertrophy-coach.vercel.app
 | Forms | Server actions validated with Zod; React Hook Form where a form is complex |
 | Tests | Vitest + React Testing Library (unit/components), Playwright (end-to-end) |
 
-No paid services, no external APIs, no API keys required.
+No paid services are required. Every page works without an API key. The optional AI daily brief uses a free Google Gemini key.
 
 ---
 
@@ -84,6 +84,8 @@ Every push to `main` builds and deploys through the Vercel GitHub integration. T
 | `NEON_DATABASE_URL` | Pooled Neon connection string (app traffic) |
 | `NEON_DATABASE_URL_UNPOOLED` | Direct Neon connection string (schema changes, seeding) |
 | `AUTH_SECRET` | Server-side secret for session/cookie support |
+| `GOOGLE_GENERATIVE_AI_API_KEY` | Optional. Free Google Gemini key for the AI daily brief |
+| `GOOGLE_GENERATIVE_AI_MODEL` | Optional. Gemini model name (default `gemini-2.5-flash`) |
 | `UPLOAD_DIR` | Private directory for physique and equipment photos (default `./data/uploads`) |
 
 Uploads live outside `public/` and are streamed through authenticated route handlers (`/api/photos/[id]`, `/api/equipment-photos/[id]`) that verify ownership before returning bytes, with `Cache-Control: private, no-store`.
@@ -112,7 +114,16 @@ First-time Playwright run needs a browser: `npx playwright install chromium`.
 - **Exercise Library** — 79 movements across every muscle category and eight calisthenics training types (beginner progressions, pushing, pulling, shoulders, arms, core, legs, mobility), searchable by muscle, equipment, difficulty and training type, favourites, detail pages with numbered technique steps, breathing, range of motion, mistakes, safety, easier/harder alternatives, equipment notes, original schematic start/working diagrams and front/back muscle maps, plus attributed external demonstrations (ACE, NHS).
 - **Calisthenics** — five progression ladders (push-up, pulling, core, legs, mobility) with a criteria line per rung. A rung is confirmed only by the user, never by finishing a workout, and only when the medical gate allows the movement. Sessions, weekly sets and reps, personal records, the next bodyweight session and hybrid substitution rules all read real logged data.
 - **Muscle Map** — interactive front and back schematic figures for 16 muscle groups (chest, three deltoid heads, biceps, triceps, forearms, upper back, lats, traps, abdominals, obliques, quadriceps, hamstrings, glutes, calves). Selecting a group lists movements, what your equipment covers, logged performance and days since last work.
-- **Coach notes** — transparent, rule-based recommendations on the dashboard: medical gate, readiness, undertrained or over-volume muscle groups, the next planned session, progression review and measurement change. No AI service is connected and the copy says so.
+- **Coach notes** — transparent, rule-based recommendations on the dashboard: medical gate, readiness, undertrained or over-volume muscle groups, the next planned session, progression review and measurement change. They are computed in code and stay available with no AI key.
+- **AI daily brief** — optional. On demand, the dashboard sends a compact factual summary of the signed-in user's logs to the Google Gemini free tier and shows three sentences back. The key stays on the server, the medical gate stays in code, and the card says the text is AI and not medical advice.
+
+### Free AI setup
+
+1. Get a free key at https://aistudio.google.com/apikey (no card needed).
+2. Put it in `.env` as `GOOGLE_GENERATIVE_AI_API_KEY`. On Vercel, add the same name in Project → Settings → Environment Variables.
+3. Optional: set `GOOGLE_GENERATIVE_AI_MODEL` to change the model. The default is `gemini-2.5-flash`.
+
+Without the key, the card stays hidden behind a short hint and every other page works as before.
 - **Hybrid substitutions** — each bodyweight option replaces one dumbbell or band slot (press, row, pulldown, squat, hinge, trunk) so weekly volume is not doubled. Every option carries the same medical state as the lift it replaces.
 - **Workout Tracker** — start/resume/pause, per-set weight, reps, RIR, pain score and notes with debounced autosave, manual "Log" per set (nothing is pre-ticked), configurable rest timer (persisted across refreshes), substitution, skip, previous-performance comparison, finish with RPE/RIR and notes, and a read-only completed log.
 - **Progressive Overload Engine** — compares against previous work, requires the full prescribed volume with reps in reserve, prefers rep progression for fixed dumbbells, band progression, isometrics by hold time, and holds or backs off on pain. Medical load ceilings override every add-load branch.
@@ -173,3 +184,11 @@ The Playwright runner resets a disposable `prisma/e2e.db` and seeds it, so your 
 - Oswald capitals for headings, Archivo for body and labels, Archivo Narrow for figures. Square cast edges everywhere, hairlines between rows, no soft shadows, and dense data tables instead of oversized cards.
 - Real empty states everywhere — "no workouts logged yet" rather than invented history.
 - Mobile-first layouts with 40–44 px touch targets, labelled inputs, visible focus, `aria-*` state on toggles and semantic headings. Six-item bottom navigation, a fixed rest timer in the tracker and a horizontal exercise jump bar that scrolls to each movement.
+
+## Contributing
+
+Issues and pull requests are welcome. Run `npm run typecheck` and `npm test` before you open a pull request. Do not commit secrets or your own training data.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
